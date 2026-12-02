@@ -15,6 +15,10 @@ on:
         default: ""
 permissions:
   contents: write
+# ห้ามรันซ้อนกัน: รอบที่มาทีหลังจะรอจนรอบแรกบันทึกเสร็จ แล้วเห็นว่าวันนี้ทำไปแล้ว
+concurrency:
+  group: daily-clips
+  cancel-in-progress: false
 jobs:
   # ขั้น 1: เลือกตอนที่จะทำวันนี้
   plan:
