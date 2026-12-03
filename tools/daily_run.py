@@ -72,8 +72,8 @@ def main():
         print("วันนี้ทำไปแล้ว:", day); return
     queue = sorted(d for d in os.listdir(os.path.join(ROOT, "clips"))
                    if os.path.exists(os.path.join(ROOT, "clips", d, "scenes.js")) and d not in used and not d.startswith("draft-"))
-    # ใช้เฉพาะเรื่องยาว 3 มิติ (st...) เท่านั้น — คลิปสั้นแบบเก่า (ep...) เลิกใช้แล้ว ผู้ใช้ไม่ต้องการ
-    queue = [q for q in queue if q.startswith("st")]
+    # ใช้เฉพาะคลิปสั้น 3 มิติ ~30 วิ (sh...) ที่ผู้ใช้ส่งสินค้ามาให้ — เรื่องยาว st/ep เก่ายกเลิกแล้ว
+    queue = [q for q in queue if q.startswith("sh")]
     if a.only:
         queue = a.only.split(",")
     todo = queue[:count]
