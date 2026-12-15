@@ -1,7 +1,7 @@
 tools/node_modules/
 tools/.chrome/
 clips/*/stills/
-clips/*/voice/
+clips/*/voice/*
 clips/*/*.mp4
 clips/*/audio.wav
 clips/*/contact*.jpg
@@ -10,3 +10,5 @@ __pycache__/
 ตั้งค่า/
 tools/.gemini_off
 _ยกเลิก/
+!clips/*/voice/*.el.mp3
+!clips/*/voice/*.el.key

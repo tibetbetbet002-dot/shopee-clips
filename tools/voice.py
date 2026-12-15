@@ -193,6 +193,67 @@ def gem_line(text, cfg, cache):
     return xg, [[a * k, b * k, t] for a, b, t in we]
 
 
+# ---------------- เสียง ElevenLabs — สร้างในเครื่องผู้ใช้ (มีรหัส ELEVENLABS_API_KEY) แล้วเก็บไฟล์ .el.mp3 ไว้ในโฟลเดอร์ voice ----------------
+# คลาวด์ไม่มีรหัส: ใช้ไฟล์ .el.mp3 ที่ส่งขึ้นไปพร้อมงาน (ห้ามพิมพ์/บันทึกรหัสลงไฟล์ใด ๆ)
+EL_MODELS = [m for m in os.environ.get("ELEVEN_MODEL", "").split(",") if m] + ["eleven_v3", "eleven_multilingual_v2"]
+EL_FEMALE = ("Ava", "Emma", "Vivienne", "Thalita", "Premwadee", "Achara")
+_el_voices = None
+
+
+def el_api(path, body=None):
+    import urllib.request
+    req = urllib.request.Request("https://api.elevenlabs.io" + path, data=json.dumps(body).encode() if body else None,
+                                 headers={"xi-api-key": os.environ["ELEVENLABS_API_KEY"], "Content-Type": "application/json"})
+    return urllib.request.urlopen(req, timeout=120).read()
+
+
+def el_voice(cfg, who):
+    """เลือกเสียง: cast.<ตัว>.evoice (รหัสเสียง) > เสียงสำเร็จรูปเพศเดียวกับเสียงเดิม (คนละตัวต่อชื่อตัวละคร)"""
+    global _el_voices
+    if cfg.get("evoice"):
+        return cfg["evoice"]
+    if _el_voices is None:
+        vs = json.loads(el_api("/v1/voices"))["voices"]
+        _el_voices = sorted([(v.get("labels", {}).get("gender", ""), v["name"], v["voice_id"]) for v in vs
+                             if v.get("category") == "premade"])
+    fem = any(f in VOICES.get(cfg["voice"], cfg["voice"]) for f in EL_FEMALE)
+    pool = [v for v in _el_voices if v[0] == ("female" if fem else "male")] or _el_voices
+    import zlib
+    return pool[zlib.crc32(who.encode()) % len(pool)][2]
+
+
+def el_line(text, cfg, cache, who):
+    xe, we = synth_line(text, cfg, cache)  # เสียงเดิม: ใช้เอาตำแหน่งคำทำซับ
+    ec, ek = cache + ".el.mp3", cache + ".el.key"
+    if os.path.exists(ec) and os.path.exists(ek) and open(ek, encoding="utf-8").read().split("|")[0] == text:
+        xg = trim(decode(ec))
+    else:
+        if not os.environ.get("ELEVENLABS_API_KEY"):
+            raise RuntimeError("ไม่มีไฟล์เสียง ElevenLabs และไม่มีรหัส: " + text[:30])
+        import urllib.error
+        vid, last = el_voice(cfg, who), None
+        st = cfg.get("estyle", {})
+        for model in EL_MODELS:
+            body = {"text": text, "model_id": model,
+                    "voice_settings": {"stability": st.get("stability", 0.5 if model == "eleven_v3" else 0.4),
+                                       "similarity_boost": 0.8, "style": st.get("style", 0.3), "use_speaker_boost": True}}
+            try:
+                open(ec, "wb").write(el_api(f"/v1/text-to-speech/{vid}?output_format=mp3_44100_128", body))
+                break
+            except urllib.error.HTTPError as e:
+                last = f"{model} HTTP {e.code}: {e.read()[:300]!r}"
+                if e.code in (401, 402, 429):
+                    raise RuntimeError("ElevenLabs: " + last)
+        else:
+            raise RuntimeError("ElevenLabs ใช้ไม่ได้: " + str(last))
+        open(ek, "w", encoding="utf-8").write(f"{text}|{vid}|{model}")
+        xg = trim(decode(ec))
+    if len(xg) < SR * 0.3:
+        raise RuntimeError("ElevenLabs ส่งเสียงสั้นผิดปกติ")
+    k = len(xg) / max(1, len(xe))
+    return xg, [[a * k, b * k, t] for a, b, t in we]
+
+
 # ---------------- เสียง Google Cloud Chirp 3 HD (ฟรีเดือนละ 1 ล้านตัวอักษร) — ใช้เมื่อมี GOOGLE_TTS_KEY ----------------
 def gcloud_tts(text, voice):
     import base64, urllib.request, urllib.error
@@ -617,7 +678,10 @@ def main(folder):
     clips = []
     # เลือกเสียง: Gemini ทั้งตอน (ถ้ามีรหัส) — ถ้าประโยคไหนพัง ใช้เสียงเดิมทั้งตอนแทน จะได้ไม่ปนกัน
     raw = None
-    if os.environ.get("GOOGLE_TTS_KEY") and sc.get("tts") != "edge":
+    if sc.get("tts") == "eleven":  # คลิปที่ตั้งให้ใช้ ElevenLabs: ห้ามสลับไปเสียงอื่นเงียบ ๆ
+        raw = [el_line(ln["text"], cast[ln["who"]], os.path.join(vdir, f"{i:02d}_{ln['who']}.wav"), ln["who"]) for i, ln in enumerate(sc["lines"])]
+        print("เสียงพากย์: ElevenLabs")
+    if raw is None and os.environ.get("GOOGLE_TTS_KEY") and sc.get("tts") != "edge":
         try:
             raw = [gcloud_line(ln["text"], cast[ln["who"]], os.path.join(vdir, f"{i:02d}_{ln['who']}.wav")) for i, ln in enumerate(sc["lines"])]
             print("เสียงพากย์: Google Chirp 3 HD")
