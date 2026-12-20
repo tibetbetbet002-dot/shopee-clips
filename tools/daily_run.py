@@ -20,6 +20,8 @@ def run(cmd, timeout=None):
 
 
 def caption(ep, sc):
+    if sc.get("caption"):  # คลิปสั้น: เขียนแคปชั่นเองในสคริปต์
+        return f"{ep}.mp4\n{sc['caption']}\n"
     return f"{ep}.mp4\n{sc['title']} 🤯 {sc['lines'][0]['text']}\n{sc['product']} กดตะกร้าด้านล่างเลย 🛒\n{TAGS}\n"
 
 

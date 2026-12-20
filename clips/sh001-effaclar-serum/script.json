@@ -1,0 +1,55 @@
+{
+ "title": "สิวอุดตันก่อนวันรับปริญญา",
+ "series": "คลิปสั้น",
+ "product": "เซรั่มสลายสิวอุดตัน La Roche-Posay Effaclar Serum 30ml",
+ "tts": "eleven",
+ "intro": 0.4, "gap": 0.22, "outro": 2.0,
+ "caption": "พรุ่งนี้รับปริญญา แต่สิวอุดตันขึ้นเต็มหน้า 😱\nเอฟฟาคลาร์ เซรั่ม จาก La Roche-Posay ช่วยผลัดเซลล์ผิว สลายสิวอุดตันที่ต้นตอ ✨\nทาบาง ๆ ก่อนนอน กลางวันอย่าลืมกันแดด ครั้งแรกลองทาบริเวณเล็ก ๆ ก่อนนะ\nกดตะกร้าด้านล่างได้เลย 🛒\n#สิวอุดตัน #เซรั่มลดสิว #LaRochePosay #Effaclar #รีวิวสกินแคร์ #ป้ายยา #ของดีบอกต่อ #shopeeaffiliate",
+ "theme": {"hook": {"top": "พรุ่งนี้รับปริญญา", "big": "แต่สิวอุดตันเต็มหน้า!", "col": "#e63946"}, "bar": "สิวอุดตันก่อนวันรับปริญญา", "intro": "สิวอุดตันก่อนวันรับปริญญา", "hl": "#7fe0d4", "endBg": ["#dff7f3", "#2bb3a3"], "productProp": "serum", "endScale": 0.75, "endTitle": "เอฟฟาคลาร์ เซรั่ม"},
+ "looks": {
+  "fah": {"outfit": "#ff8fab", "hair": "bow", "hairCol": "#2a1f1a", "lashes": true, "collar": true, "belt": false}
+ },
+ "cast": {
+  "narr": {"voice": "en-US-AndrewMultilingualNeural", "rate": "+6%", "evoice": "TX3LPaxmHKxFdv7VOQHJ"},
+  "fah": {"voice": "en-US-EmmaMultilingualNeural", "rate": "+8%", "evoice": "cgSgspJ2msm6clMCkdW9"},
+  "clog": {"voice": "en-US-BrianMultilingualNeural", "rate": "+4%", "evoice": "N2lVS1w4EtoT3dr4eOWO", "estyle": {"stability": 0.3, "style": 0.6}}
+ },
+ "music": {"style": "funk", "bpm": 118, "db": -20},
+ "lines": [
+  {"who": "fah", "text": "ไม่นะ! พรุ่งนี้ถ่ายรูปรับปริญญา แต่สิวอุดตันขึ้นเต็มหน้า!", "hl": ["สิวอุดตัน"],
+   "shot": {"bg": "bedroom", "cast": [["fah", 510, 1020, 1.1, "facepalm", "shock"]], "props": [["gown", 840, 1000, 0.6]], "cam": "shake"}},
+  {"who": "clog", "text": "ฮ่า ๆ พวกเราอุดรูขุมขนไว้แล้ว ไม่ไปไหนหรอก!", "hl": ["อุดรูขุมขน"],
+   "shot": {"bg": "studio:#5a3d6b:#2b1d36", "props": [["pore", 510, 980, 1.0]], "cam": "push"}},
+  {"who": "narr", "text": "ตัวช่วยของฟ้าคือ เอฟฟาคลาร์ เซรั่ม จากลา โรช-โพเซย์", "hl": ["เอฟฟาคลาร์ เซรั่ม"],
+   "shot": {"bg": "studio:#dff7f3:#2bb3a3", "props": [["serum", 510, 900, 1.25]], "fx": ["sparkle:510:780:320"], "cam": "push"}},
+  {"who": "narr", "text": "ช่วยผลัดเซลล์ผิว และสลายสิวอุดตันที่ต้นตอ", "hl": ["สลายสิวอุดตัน"],
+   "shot": {"bg": "studio:#5a3d6b:#2b1d36", "props": [["pore", 510, 980, 1.0, {"drops": true}]]}},
+  {"who": "clog", "text": "ไม่นะ พวกเราละลายแล้ว!", "hl": ["ละลาย"], "cam": "shake",
+   "shot": {"bg": "studio:#5a3d6b:#2b1d36", "props": [["pore", 510, 980, 1.0, {"melt": true, "drops": true}]]},
+   "pop": [["big", "ละลาย!", 510, 380, 0.2, {"col": "#7fe0d4", "size": 130}]]},
+  {"who": "narr", "text": "ทาบาง ๆ ก่อนนอน กลางวันอย่าลืมกันแดด", "hl": ["ก่อนนอน", "กันแดด"],
+   "shot": {"bg": "studio:#fff3c4:#ffd166", "props": [["serum", 340, 900, 0.85, {"drop": true}]]},
+   "pop": [["note", "#9be7a0", 760, 800, 0.1, {"text": "ทาก่อนนอน", "s": 1.5, "rot": 0.05}], ["note", "#8fd3ff", 760, 1150, 0.5, {"text": "เช้าทากันแดด", "s": 1.5, "rot": -0.05}]]},
+  {"who": "fah", "text": "เช้านี้ผิวดูเรียบขึ้น พร้อมถ่ายรูปแล้ว!", "hl": ["ผิวดูเรียบขึ้น"],
+   "shot": {"bg": "stage", "cast": [["fah", 510, 1020, 1.1, "cheer", "happy"]], "fx": ["confetti", "sparkle:510:700:260"]},
+   "banner": ["tag", "เช้าวันรับปริญญา"]},
+  {"who": "fah", "text": "เอ๊ะ แล้วชุดครุยหนูอยู่ไหนเนี่ย!", "hl": ["ชุดครุย"], "act": {"fah": "facepalm/shock"}, "cam": "shake",
+   "pop": [["big", "ชุดครุยล่ะ?!", 510, 400, 0.2, {"col": "#ffd23f", "size": 120}]]},
+  {"who": "narr", "text": "เอฟฟาคลาร์ เซรั่ม อยู่ในตะกร้าด้านล่าง", "hl": ["ตะกร้า"], "cta": true,
+   "shot": {"bg": "studio:#dff7f3:#2bb3a3", "fx": ["sparkle:510:820:320"]},
+   "pop": [["prop", "serum", 510, 820, 0, {"s": 0.75}], ["big", "เอฟฟาคลาร์ เซรั่ม", 510, 330, 0.1, {"size": 96, "col": "#fff"}], ["prop", "basket", 510, 1240, 0.4, {"s": 0.6}]]}
+ ],
+ "sfx": [
+  {"k": "scream", "line": 0, "at": 0.1, "g": 0.5},
+  {"k": "sting", "line": 1, "at": 0.1},
+  {"k": "powerup", "line": 2, "at": 0.2},
+  {"k": "shimmer", "line": 3, "atDur": 0.3},
+  {"k": "sizzle", "line": 4, "at": 0, "dur": 1.5, "g": 0.6},
+  {"k": "pop", "line": 5, "atDur": 0.1},
+  {"k": "pop", "line": 5, "atDur": 0.5},
+  {"k": "applause", "line": 6, "at": 0.2, "g": 0.6},
+  {"k": "shutter", "line": 6, "atDur": 0.6},
+  {"k": "boing", "line": 7, "atDur": 0.4},
+  {"k": "coin", "line": 8, "at": 0.3}
+ ]
+}
