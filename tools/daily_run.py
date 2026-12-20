@@ -68,10 +68,12 @@ def main():
         reg["days"][day] = sorted(set(reg["days"].get(day, []) + eps))
         json.dump(reg, open(REG, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         print("บันทึก", day, reg["days"][day]); return
-    if day in reg["days"] and not a.only:
-        if a.plan:
-            print("[]"); return
-        print("วันนี้ทำไปแล้ว:", day); return
+    if not a.only:  # วันละไม่เกิน count คลิป: ถ้าวันนี้ทำไปบ้างแล้ว ทำได้อีกเท่าที่เหลือ
+        count -= len(reg["days"].get(day, []))
+        if count <= 0:
+            if a.plan:
+                print("[]"); return
+            print("วันนี้ทำครบแล้ว:", day); return
     queue = sorted(d for d in os.listdir(os.path.join(ROOT, "clips"))
                    if os.path.exists(os.path.join(ROOT, "clips", d, "scenes.js")) and d not in used and not d.startswith("draft-"))
     # ใช้เฉพาะคลิปสั้น 3 มิติ ~30 วิ (sh...) ที่ผู้ใช้ส่งสินค้ามาให้ — เรื่องยาว st/ep เก่ายกเลิกแล้ว

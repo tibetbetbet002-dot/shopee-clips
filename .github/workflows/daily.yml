@@ -3,6 +3,10 @@ name: daily-clips
 on:
   schedule:
     - cron: "0 23 * * *"
+  # ส่งคลิปสั้นใหม่ขึ้นมาเมื่อไร ทำทันที (วันละไม่เกิน 2 คลิป ที่เกินรอพรุ่งนี้เช้า)
+  push:
+    branches: [main]
+    paths: ["clips/sh*/script.json"]
   workflow_dispatch:
     inputs:
       only:
